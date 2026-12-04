@@ -129,14 +129,14 @@ const Page = () => {
       try {
         
         const [res,res2]=await Promise.all([
-            fetch('/api/backend/user/getWeather',{
+            fetch('https://farmer-buddy-vtfw.onrender.com/api/v1/user/getWeather',{
               method:'POST',
               headers:{
                 'Content-Type':'application/json'
               },
               body:JSON.stringify({latitude:coOrdinates?.latitude,longitude:coOrdinates?.longitude})
             }),
-            fetch('/api/backend/user/getSoilData',{
+            fetch('https://farmer-buddy-vtfw.onrender.com/api/v1/user/getSoilData',{
               method:'POST',
               headers:{
                 'Content-Type':'application/json'
@@ -193,14 +193,14 @@ const Page = () => {
         })
       }
       else if(isVerified){
-        res=await fetch("/api/backend/user/analyzeAdmin",{
+        res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/analyzeAdmin",{
          method:'POST',
          credentials:"include",
          body:formData
         })
       }
       else{
-        res=await fetch("/api/backend/user/logoutUserAnalyze",{
+        res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/logoutUserAnalyze",{
          method:'POST',
          body:formData
         })
