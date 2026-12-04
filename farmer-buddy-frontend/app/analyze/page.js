@@ -198,8 +198,6 @@ const Page = () => {
          credentials:"include",
          body:formData
         })
-        const body=await res.json()
-        console.log(body);
         
       }
       else{
