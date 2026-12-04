@@ -19,7 +19,7 @@ const Navbar = () => {
   useEffect(() => {
     const getAdminStatus=async()=>{
       try {
-        const res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/admin/verifyAdmin",{
+        const res=await fetch("/api/backend/admin/verifyAdmin",{
           credentials:'include'
         })
         const data=await res.json()
@@ -47,10 +47,10 @@ useEffect(() => {
 
   const handleLogout=async()=>{
     if(session){
-      signOut({ callbackUrl: '/login' })
+      await signOut({ callbackUrl: '/login' })
     }
     else if(verified){
-      const res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/admin/logout",{
+      const res=await fetch("/api/backend/admin/logout",{
         credentials:'include'
       })
       const data=await res.json()

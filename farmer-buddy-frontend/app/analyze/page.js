@@ -27,7 +27,7 @@ const Page = () => {
 
   useEffect(() => {
     const verifyAdmin=async()=>{
-      const res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/admin/verifyAdmin",
+      const res=await fetch("/api/backend/admin/verifyAdmin",
         {
           credentials:'include'
         }
