@@ -72,7 +72,7 @@ const Page = () => {
     }
     else if(isVerified){
         setchatLoading(true)
-        const res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/admin/getAdminConversation",
+        const res=await fetch("/api/backend/admin/getAdminConversation",
           {
             credentials:"include"
           }
@@ -129,14 +129,14 @@ const Page = () => {
       try {
         
         const [res,res2]=await Promise.all([
-            fetch('https://farmer-buddy-vtfw.onrender.com/api/v1/user/getWeather',{
+            fetch('/api/backend/user/getWeather',{
               method:'POST',
               headers:{
                 'Content-Type':'application/json'
               },
               body:JSON.stringify({latitude:coOrdinates?.latitude,longitude:coOrdinates?.longitude})
             }),
-            fetch('https://farmer-buddy-vtfw.onrender.com/api/v1/user/getSoilData',{
+            fetch('/api/backend/user/getSoilData',{
               method:'POST',
               headers:{
                 'Content-Type':'application/json'
@@ -193,14 +193,14 @@ const Page = () => {
         })
       }
       else if(isVerified){
-        res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/analyzeAdmin",{
+        res=await fetch("/api/backend/user/analyzeAdmin",{
          method:'POST',
          credentials:"include",
          body:formData
         })
       }
       else{
-        res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/logoutUserAnalyze",{
+        res=await fetch("/api/backend/user/logoutUserAnalyze",{
          method:'POST',
          body:formData
         })
