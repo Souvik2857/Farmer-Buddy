@@ -193,7 +193,7 @@ const Page = () => {
         })
       }
       else if(isVerified){
-        res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/analyzeAdmin",{
+        res=await fetch("/api/backend/user/analyzeAdmin",{
          method:'POST',
          credentials:"include",
          body:formData
