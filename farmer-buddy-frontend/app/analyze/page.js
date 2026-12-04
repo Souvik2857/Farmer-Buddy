@@ -198,6 +198,9 @@ const Page = () => {
          credentials:"include",
          body:formData
         })
+        const body=await res.json()
+        console.log(body);
+        
       }
       else{
         res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/logoutUserAnalyze",{
