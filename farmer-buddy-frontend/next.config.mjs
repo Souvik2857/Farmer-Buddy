@@ -17,7 +17,7 @@ const nextConfig = {
     return [
       {
         source: '/api/backend/:path*',
-        destination: 'https://farmer-buddy-vtfw.onrender.com/api/v1/:path*',
+        destination: 'https://farmer-buddy-1.onrender.com/api/v1/:path*',
       },
     ];
   }, 

@@ -132,7 +132,7 @@ const Page = () => {
   form.append("state", userData.state)
 
 
-  const res=await fetch("https://farmer-buddy-vtfw.onrender.com/api/v1/user/updateUser",
+  const res=await fetch("/api/backend/user/updateUser",
     {
       credentials:"include",
       method:"PUT",
